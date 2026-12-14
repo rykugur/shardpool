@@ -9,9 +9,10 @@ Investiture from.
 
 | Class | Modules |
 |---|---|
-| `nixos` | `comin`, `impermanence`, `btrfs-rollback`, `guest-access`, `ssh-server`, `meta`, `nix-defaults`, `helix-guest`, `helix-root` |
-| `homeManager` | `helix`, `helix-lxc`, `television`, `yazi`, `zmx`, `starshipFormat` |
+| `nixos` | `comin`, `impermanence`, `btrfs-rollback`, `guest-access`, `ssh-server`, `meta`, `nix-defaults`, `helix-guest`, `helix-root`, `rex` |
+| `homeManager` | `helix`, `helix-lxc`, `television`, `yazi`, `zmx`, `starshipFormat`, `rex` |
 | `lib` | `dustySshKeys` |
+| `packages.<system>` | `rex` (`x86_64-linux`, `aarch64-linux`) |
 
 Public, because `dotfiles` imports it. Nothing here is secret —
 `dustySshKeys` holds public keys only.
@@ -21,7 +22,7 @@ Public, because `dotfiles` imports it. Nothing here is secret —
 Standalone host repos used to take `dotfiles` as an input just to reach these
 modules, which meant fetching 40 top-level inputs and 123 locked nodes —
 hyprland, niri, stylix, zen-browser, nix-gaming — onto a headless box. This
-flake has nine inputs.
+flake owns the shared headless-host inputs, including Rex.
 
 It also removed a load-bearing hack: `nix-defaults` used to set
 `nixpkgs.overlays` from `inputs.self.overlays.*`, which forced consumers to
@@ -48,6 +49,27 @@ imports = [ inputs.shardpool.modules.nixos.comin ];
 ryk.comin.url = "git@github.com:rykugur/myhost.git";   # required
 ryk.comin.deployKeyPath = config.sops.secrets.deploy_key.path;  # private repos
 ```
+
+### Rex
+
+`modules.nixos.rex` requires `meta` and an existing primary user account.
+It enables that user's personal Home Manager service and lingering, installs
+the CLI for noninteractive SSH, and configures terminfo and the SSH fallback.
+It adds no network listener; connect over SSH as that user.
+
+```nix
+imports = with inputs.shardpool.modules.nixos; [ meta rex ];
+```
+
+The server's state lives in the user's home. Persist that home on hosts with
+root rollback. Configuration updates keep the running server; restart the
+user service intentionally to adopt a new binary, ending its running programs.
+
+Shardpool owns the Rex snapshot pin. Consumers should use
+`shardpool.packages.${system}.rex` instead of declaring another Rex input.
+Update consumer shardpool pins together when version alignment matters:
+separate lockfiles do not synchronize themselves.
+
 
 ## Documentation
 
