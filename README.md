@@ -10,7 +10,7 @@ Investiture from.
 | Class | Modules |
 |---|---|
 | `nixos` | `comin`, `impermanence`, `btrfs-rollback`, `guest-access`, `ssh-server`, `meta`, `nix-defaults`, `helix-guest`, `helix-root`, `rex` |
-| `homeManager` | `helix`, `helix-lxc`, `television`, `yazi`, `zmx`, `starshipFormat`, `rex` |
+| `homeManager` | `helix`, `helix-lxc`, `television`, `yazi`, `starshipFormat`, `rex` |
 | `lib` | `dustySshKeys` |
 | `packages.<system>` | `rex` (`x86_64-linux`, `aarch64-linux`) |
 

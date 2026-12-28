@@ -6,7 +6,6 @@
       imports = with self.modules.homeManager; [
         television
         yazi
-        zmx
       ];
 
       programs.helix = {

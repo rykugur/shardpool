@@ -30,8 +30,6 @@
       flake = false;
     };
 
-    zmx-session-manager.url = "github:mdsakalu/zmx-session-manager";
-
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
